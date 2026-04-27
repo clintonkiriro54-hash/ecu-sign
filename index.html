@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ECU Student Portal (Demo)</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg, #e6e6e6, #f7f7f7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+
+  .card {
+    background: white;
+    padding: 22px;
+    width: 340px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+  }
+
+  button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    background: black;
+    color: white;
+    cursor: pointer;
+  }
+
+  .link {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 12px;
+    color: blue;
+    cursor: pointer;
+  }
+
+  .hidden { display: none; }
+
+  .dashboard {
+    text-align: center;
+  }
+
+  ul {
+    text-align: left;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="card" id="loginPage">
+  <h2>ECU Login (Demo)</h2>
+
+  <input type="email" id="loginEmail" placeholder="Email"/>
+  <input type="password" id="loginPassword" placeholder="Password"/>
+
+  <button onclick="login()">Sign In</button>
+
+  <div class="link" onclick="showRegister()">
+    Create new account
+  </div>
+</div>
+
+<!-- REGISTER -->
+<div class="card hidden" id="registerPage">
+  <h2>Student Registration</h2>
+
+  <input type="text" id="name" placeholder="Full Name"/>
+  <input type="email" id="regEmail" placeholder="Email"/>
+  <input type="password" id="regPassword" placeholder="Password"/>
+
+  <select id="course">
+    <option>Information Technology</option>
+    <option>Business</option>
+    <option>Engineering</option>
+    <option>Cyber Security</option>
+  </select>
+
+  <button onclick="register()">Create Account</button>
+
+  <div class="link" onclick="showLogin()">
+    Back to login
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="card hidden" id="dashboard">
+  <div class="dashboard">
+    <h2>Student Dashboard 🎓</h2>
+
+    <p id="userInfo"></p>
+
+    <h3>Enrolled Units</h3>
+    <ul>
+      <li>Introduction to Computing</li>
+      <li>Web Development</li>
+      <li>Database Systems</li>
+    </ul>
+
+    <button onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<script>
+  let user = {};
+
+  function showRegister(){
+    document.getElementById("loginPage").classList.add("hidden");
+    document.getElementById("registerPage").classList.remove("hidden");
+  }
+
+  function showLogin(){
+    document.getElementById("registerPage").classList.add("hidden");
+    document.getElementById("loginPage").classList.remove("hidden");
+  }
+
+  function register(){
+    user.name = document.getElementById("name").value;
+    user.email = document.getElementById("regEmail").value;
+    user.course = document.getElementById("course").value;
+
+    if(user.name && user.email){
+      document.getElementById("registerPage").classList.add("hidden");
+      document.getElementById("dashboard").classList.remove("hidden");
+
+      document.getElementById("userInfo").innerText =
+        `Name: ${user.name} | Email: ${user.email} | Course: ${user.course}`;
+    } else {
+      alert("Please fill all fields");
+    }
+  }
+
+  function login(){
+    let email = document.getElementById("loginEmail").value;
+    let pass = document.getElementById("loginPassword").value;
+
+    if(email && pass){
+      document.getElementById("loginPage").classList.add("hidden");
+      document.getElementById("dashboard").classList.remove("hidden");
+
+      document.getElementById("userInfo").innerText =
+        `Logged in as: ${email}`;
+    } else {
+      alert("Enter email and password");
+    }
+  }
+
+  function logout(){
+    location.reload();
+  }
+</script>
+
+</body>
+</html>
